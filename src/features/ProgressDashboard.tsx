@@ -46,7 +46,7 @@ export default function ProgressDashboard({ sessions }: { sessions: Session[] })
     index: i + 1
   })).filter(x => x.score !== null), [completed]);
   const dimensionData = useMemo(() => dimensions.map(d => {
-    const values = evaluations.map(e => e[fieldFor[d]]).filter((v): v is number => v !== null && v !== undefined).map(Number);
+    const values = evaluations.map(e => e[fieldFor[d.key]]).filter((v): v is number => v !== null && v !== undefined).map(Number);
     return { dimension: d.label, score: values.length ? Number((values.reduce((a, b) => a + b, 0) / values.length).toFixed(1)) : 0, count: values.length };
   }), [evaluations]);
   const average = completed.length ? completed.reduce((sum, s) => sum + Number(s.overall_score ?? 0), 0) / completed.length : null;
@@ -79,3 +79,4 @@ export default function ProgressDashboard({ sessions }: { sessions: Session[] })
     <section className="panel"><h3>Completed interview history</h3><p className="muted">Your saved sessions and final scores</p>{completed.length ? <div className="analytics-table">{[...completed].sort((a,b)=>new Date(b.started_at).getTime()-new Date(a.started_at).getTime()).map(s=><div className="analytics-row" key={s.id}><div><b>{s.job_role}</b><small>{s.interview_type} · {s.difficulty} · {new Date(s.started_at).toLocaleDateString()}</small></div><strong>{s.overall_score === null ? "—" : Number(s.overall_score).toFixed(1) + "/10"}</strong></div>)}</div> : <div className="analytics-empty compact">No completed interviews yet. Your real results will appear here—no sample data.</div>}</section>
   </div>;
 }
+
